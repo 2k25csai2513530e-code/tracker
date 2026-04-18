@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i> FitTrack Pro
+        </div>
+        <div class="controls">
+            <button id="themeToggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                <i class="fa-solid fa-moon d-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container fade-in">
+        <header class="page-header">
+            <div>
+                <h1>Hello, Athlete! 👋</h1>
+                <p class="subtitle">Here's your activity for today.</p>
+            </div>
+            <div class="goal-setting">
+                <span>Daily Steps Goal:</span>
+                <input type="number" id="goalInput" value="10000" min="1000" aria-label="Daily Steps Goal">
+                <button id="saveGoalBtn" class="btn btn-secondary">Save</button>
+            </div>
+        </header>
+
+        <!-- Motivator & Progress -->
+        <section class="progress-section">
+            <div class="progress-header">
+                <h3 id="motivationalMessage">Let's get moving today!</h3>
+                <span id="progressText" class="progress-ratio">0 / 10000 Steps</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="stepsProgressBar"></div>
+            </div>
+        </section>
+
+        <!-- Stats Dashboard -->
+        <section class="dashboard-grid">
+            <!-- Steps Card -->
+            <div class="card stat-card steps-card">
+                <div class="stat-header">
+                    <div class="stat-icon"><i class="fa-solid fa-shoe-prints"></i></div>
+                    <h3>Steps</h3>
+                </div>
+                <div class="stat-body">
+                    <p id="totalSteps" class="stat-value">0</p>
+                    <div class="quick-add">
+                        <input type="number" id="quickStepsInput" placeholder="Add steps..." min="1">
+                        <button id="addStepsBtn" class="add-btn" aria-label="Add Steps"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calories Card -->
+            <div class="card stat-card calories-card">
+                <div class="stat-header">
+                    <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                    <h3>Calories</h3>
+                </div>
+                <div class="stat-body">
+                    <p id="totalCalories" class="stat-value">0 <span class="unit">kcal</span></p>
+                    <p class="stat-hint">From logged workouts</p>
+                </div>
+            </div>
+
+            <!-- Distance Card -->
+            <div class="card stat-card distance-card">
+                <div class="stat-header">
+                    <div class="stat-icon"><i class="fa-solid fa-route"></i></div>
+                    <h3>Distance</h3>
+                </div>
+                <div class="stat-body">
+                    <p id="totalDistance" class="stat-value">0.0 <span class="unit">km</span></p>
+                    <div class="quick-add">
+                        <input type="number" step="0.1" id="quickDistInput" placeholder="Add km..." min="0.1">
+                        <button id="addDistBtn" class="add-btn" aria-label="Add Distance"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Grid (Form + Chart) -->
+        <section class="main-content-grid">
+            <!-- Add Workout Form -->
+            <div class="card form-card">
+                <h2><i class="fa-solid fa-dumbbell"></i> Log a Workout</h2>
+                <form id="workoutForm">
+                    <div class="form-group">
+                        <label for="workoutName">Exercise Name</label>
+                        <input type="text" id="workoutName" placeholder="e.g., Morning Run, Yoga" required>
+                    </div>
+                    <div class="form-group grid-2">
+                        <div>
+                            <label for="workoutDuration">Duration (mins)</label>
+                            <input type="number" id="workoutDuration" placeholder="30" required min="1">
+                        </div>
+                        <div>
+                            <label for="workoutCalories">Calories Burned</label>
+                            <input type="number" id="workoutCalories" placeholder="250" required min="1">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Add Workout</button>
+                </form>
+            </div>
+
+            <!-- Weekly Progress Chart -->
+            <div class="card chart-card">
+                <h2><i class="fa-solid fa-chart-line"></i> Weekly Progress</h2>
+                <div class="chart-container">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- History -->
+        <section class="card history-card">
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> Today's History</h2>
+            <div class="history-list" id="historyList">
+                <!-- JavaScript will populate history items here -->
+                <p class="empty-state">No activities logged yet for today.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
